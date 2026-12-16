@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#11162d" />
+  <title>Anime Legends — Pixel RPG</title>
+</head>
+<body>
+  <div id="app">
+    <section id="auth-screen" class="screen auth-screen">
+      <div class="auth-art">
+        <div class="logo-mark">AL</div>
+        <p class="eyebrow">A MULTIVERSE PIXEL RPG</p>
+        <h1>ANIME<br><span>LEGENDS</span></h1>
+        <p class="auth-tagline">Build your team. Challenge the legends.</p>
+        <div class="pixel-orbit orbit-one"></div><div class="pixel-orbit orbit-two"></div>
+      </div>
+      <div class="auth-panel">
+        <div class="auth-tabs">
+          <button class="tab active" id="login-tab">LOGIN</button>
+          <button class="tab" id="register-tab">REGISTER</button>
+        </div>
+        <form id="auth-form">
+          <label>Email<input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+          <label>Password<input id="password" type="password" minlength="8" autocomplete="current-password" required placeholder="Minimal 8 karakter"></label>
+          <label id="username-wrap" class="hidden">Username<input id="username" type="text" maxlength="18" placeholder="Nama pemain"></label>
+          <button class="primary-btn" id="auth-submit" type="submit">ENTER THE WORLD</button>
+          <p id="auth-message" class="message" role="status"></p>
+        </form>
+        <p class="small-note">Progres game disimpan ke akun Supabase milikmu.</p>
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen game-screen hidden">
+      <header class="topbar">
+        <div class="brand"><span class="brand-icon">AL</span><span>ANIME <b>LEGENDS</b></span></div>
+        <div class="player-summary">
+          <span id="player-name">PLAYER</span>
+          <span class="level-pill">LV <b id="player-level">1</b></span>
+          <span class="currency">◆ <b id="player-gems">100</b></span>
+          <span class="currency coin">● <b id="player-gold">500</b></span>
+        </div>
+        <button id="logout-btn" class="icon-btn" title="Logout">↪</button>
+      </header>
+
+      <nav class="main-nav">
+        <button class="nav-btn active" data-panel="battle">⚔ BATTLE</button>
+        <button class="nav-btn" data-panel="legends">✦ LEGENDS</button>
+        <button class="nav-btn" data-panel="world">▦ WORLDS</button>
+        <button class="nav-btn" data-panel="profile">◉ PROFILE</button>
+      </nav>
+
+      <main class="main-content">
+        <section id="battle-panel" class="panel active">
+          <div class="stage-heading">
+            <div><p class="eyebrow">CURRENT ADVENTURE</p><h2 id="stage-title">PIRATE FRONTIER <span>01-01</span></h2></div>
+            <div class="stage-progress">STAGE <b id="stage-number">1</b> / 10</div>
+          </div>
+          <div class="battle-layout">
+            <div class="arena-column">
+              <div class="arena-frame">
+                <div class="arena-topline"><span>YOUR SQUAD</span><span id="battle-state">READY</span><span>ENEMY ENCOUNTER</span></div>
+                <div id="phaser-game" class="phaser-game"></div>
+                <div class="arena-bottomline"><span>✦ PIXEL DIMENSION</span><span id="wave-label">WAVE 1</span></div>
+              </div>
+              <div class="battle-controls">
+                <div class="battle-hint">AUTO ATTACK <b>ON</b> · TAP A SKILL TO CAST</div>
+                <button id="start-battle" class="primary-btn">START BATTLE</button>
+              </div>
+            </div>
+            <aside class="skill-panel">
+              <div class="side-title">LEGEND SKILLS <span>ACTIVE</span></div>
+              <div class="active-legend">
+                <div class="mini-avatar">✦</div><div><b id="active-legend-name">KAI — STARBLADE</b><small>LV. 1 · STRIKER</small></div>
+              </div>
+              <div class="skill-list">
+                <button class="skill-btn" data-skill="slash"><span class="skill-icon orange">斬</span><span><b>Blazing Slash</b><small>Quick single-target strike</small></span><kbd>Q</kbd></button>
+                <button class="skill-btn" data-skill="burst"><span class="skill-icon blue">爆</span><span><b>Nova Burst</b><small>Area energy damage</small></span><kbd>W</kbd></button>
+                <button class="skill-btn" data-skill="guard"><span class="skill-icon green">盾</span><span><b>Prism Guard</b><small>Reduce incoming damage</small></span><kbd>E</kbd></button>
+                <button class="skill-btn ultimate" data-skill="ultimate"><span class="skill-icon purple">✹</span><span><b>Celestial Break</b><small>Ultimate · High damage</small></span><kbd>R</kbd></button>
+              </div>
+              <div class="enemy-card"><small>ENEMY TARGET</small><b id="enemy-name">ROGUE PIRATE</b><div class="hp-track"><i id="enemy-hp-bar"></i></div><span id="enemy-hp-text">600 / 600 HP</span></div>
+            </aside>
+          </div>
+          <div class="battle-log" id="battle-log">Welcome, Legend. Press START BATTLE to begin your first encounter.</div>
+        </section>
+
+        <section id="legends-panel" class="panel">
+          <div class="section-heading"><div><p class="eyebrow">YOUR COLLECTION</p><h2>LEGENDS <span id="legend-count">1 / 1</span></h2></div><p>Collect, train, and awaken your heroes.</p></div>
+          <div id="legend-grid" class="legend-grid"></div>
+        </section>
+
+        <section id="world-panel" class="panel">
+          <div class="section-heading"><div><p class="eyebrow">CHOOSE YOUR ADVENTURE</p><h2>WORLD SELECT</h2></div><p>New dimensions await.</p></div>
+          <div class="world-grid">
+            <button class="world-card selected" data-world="pirate"><span class="world-number">01</span><b>PIRATE FRONTIER</b><small>Beginner · Available</small><span class="world-art sea">⚓</span></button>
+            <button class="world-card locked"><span class="world-number">02</span><b>SHINOBI REALMS</b><small>Unlock after Chapter 1</small><span class="world-art leaf">忍</span><i>🔒</i></button>
+            <button class="world-card locked"><span class="world-number">03</span><b>SOUL REAPER CITY</b><small>Unlock after Chapter 2</small><span class="world-art soul">卍</span><i>🔒</i></button>
+            <button class="world-card locked"><span class="world-number">04</span><b>CELESTIAL SAGA</b><small>Unlock after Chapter 3</small><span class="world-art star">✦</span><i>🔒</i></button>
+          </div>
+        </section>
+
+        <section id="profile-panel" class="panel">
+          <div class="section-heading"><div><p class="eyebrow">PLAYER DATA</p><h2>PROFILE</h2></div></div>
+          <div class="profile-card"><div class="profile-avatar">AL</div><div><h3 id="profile-name">PLAYER</h3><p id="profile-email">—</p><p>Level <b id="profile-level">1</b> · Pirate Frontier</p></div></div>
+          <div class="profile-stats"><div><small>GOLD</small><b id="profile-gold">500</b></div><div><small>GEMS</small><b id="profile-gems">100</b></div><div><small>STAGE</small><b id="profile-stage">1</b></div></div>
+          <p class="small-note">Fondasi ini menyimpan profil dan progres dasar. Sistem anti-cheat untuk reward kompetitif perlu dipindahkan ke server function sebelum rilis publik.</p>
+        </section>
+      </main>
+      <footer class="footer">ANIME LEGENDS <span>FOUNDATION BUILD 0.1.0</span><span id="save-status">● LOCAL SESSION</span></footer>
+    </section>
+    <div id="rotate-notice" class="rotate-notice"><div class="rotate-icon">▱</div><b>ROTATE YOUR DEVICE</b><span>Game ini dirancang untuk dimainkan dalam mode landscape.</span></div>
+    <div id="toast" class="toast"></div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

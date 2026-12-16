@@ -1,0 +1,56 @@
+name: Extract Anime Legends ZIP
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract project ZIP
+        run: |
+          python - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path, PurePosixPath
+
+          root = Path.cwd()
+
+          with ZipFile("anime-legends-foundation.zip") as archive:
+              for info in archive.infolist():
+                  if info.is_dir():
+                      continue
+
+                  path = PurePosixPath(info.filename)
+
+                  if path.is_absolute() or ".." in path.parts:
+                      continue
+
+                  parts = list(path.parts)
+
+                  if parts and parts[0] == "anime-legends-foundation":
+                      parts = parts[1:]
+
+                  if not parts or "__MACOSX" in parts:
+                      continue
+
+                  target = root.joinpath(*parts)
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(archive.read(info))
+
+          print("Extraction completed.")
+          PY
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract Anime Legends project" || echo "Nothing to commit"
+          git push

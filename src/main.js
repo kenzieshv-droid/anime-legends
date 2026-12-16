@@ -13,7 +13,7 @@ $('login-tab').onclick=()=>setMode('login');$('register-tab').onclick=()=>setMod
 
 $('auth-form').addEventListener('submit',async e=>{
  e.preventDefault();const email=$('email').value.trim(),password=$('password').value,username=$('username').value.trim();
- if(!isSupabaseConfigured){authMessage('Supabase belum dikonfigurasi. Isi VITE_SUPABASE_URL dan VITE_SUPABASE_ANON_KEY di file .env.');return}
+ if(!isSupabaseConfigured){authMessage('TES MAIN.JS BERHASIL DIPERBARUI');return}
  $('auth-submit').disabled=true;$('auth-submit').textContent='PLEASE WAIT…';
  try{
   if(mode==='register'){
